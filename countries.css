@@ -1,0 +1,397 @@
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #00c6ff;
+    --accent-color: #6a0dad;
+    --text-dark: #333;
+    --text-light: #f8f9fa;
+    --bg-start: #e0f2f7;
+    --bg-end: #c1e4f4;
+    --card-bg: #ffffff;
+    --border-color: #e0e0e0;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    --shadow-medium: rgba(0, 0, 0, 0.2);
+    --shadow-strong: rgba(0, 0, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; 
+    background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+    overflow-x: hidden; 
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--secondary-color);
+}
+
+.navbar {
+    background: linear-gradient(to right, #007bff, #00c6ff); 
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px var(--shadow-medium);
+    position: sticky; 
+    top: 0;
+    z-index: 1000; 
+    flex-wrap: wrap; 
+}
+
+.navbar .logo {
+    height: 45px;
+    width: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+}
+
+.navbar a h2 {
+    color: var(--text-light);
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    white-space: nowrap; 
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin-left: auto; 
+}
+
+.navbar ul li a {
+    color: var(--text-light);
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    white-space: nowrap;
+}
+
+.navbar ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.container {
+    max-width: 1200px;
+    width: 90%;
+    margin: 40px auto; 
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 15px 30px var(--shadow-strong);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px; 
+}
+
+.search-wrapper {
+    display: flex;
+    width: 100%;
+    max-width: 600px; 
+    gap: 15px;
+    margin-bottom: 20px; 
+}
+
+#country-inp {
+    flex-grow: 1; 
+    padding: 14px 20px;
+    border: 2px solid #ced4da;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+#country-inp:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.25), inset 0 1px 3px rgba(0, 0, 0, 0.08);
+    outline: none;
+    background-color: #f7fcff;
+}
+
+#search-btn {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    color: var(--text-light);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.2);
+}
+
+#search-btn:hover {
+    background: linear-gradient(to right, #0056b3, #0099e6);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.3);
+}
+
+#result {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 30px; 
+    padding-top: 20px; 
+}
+
+.country-card {
+    background-color: var(--card-bg);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px var(--shadow-light);
+    text-align: center;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+}
+
+.country-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 30px var(--shadow-medium);
+    border-color: var(--primary-color);
+}
+
+.country-card img {
+    width: 100%;
+    height: 180px; 
+    object-fit: cover; 
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.country-card h2 {
+    font-size: 1.7rem;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap; 
+}
+
+.country-card p {
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    line-height: 1.5;
+    text-align: left; 
+}
+
+.country-card p strong {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .navbar {
+        padding: 15px 25px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .navbar a h2 {
+        font-size: 1.6rem;
+    }
+
+    .navbar ul {
+        width: 100%;
+        justify-content: space-around;
+        gap: 15px;
+        margin-left: 0;
+        margin-top: 10px;
+    }
+
+    .navbar ul li {
+        flex: 1;
+        text-align: center;
+    }
+
+    .navbar ul li a {
+        padding: 8px 10px;
+        font-size: 0.95rem;
+    }
+
+    .container {
+        width: 95%;
+        margin: 30px auto;
+        padding: 30px;
+    }
+
+    .search-wrapper {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #search-btn {
+        width: 100%;
+        font-size: 1rem;
+        padding: 12px 20px;
+    }
+
+    #country-inp {
+        font-size: 1rem;
+        padding: 12px 18px;
+    }
+
+    #result {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+    }
+
+    .country-card h2 {
+        font-size: 1.5rem;
+    }
+}
+
+#country-list-container {
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Cho phép 2-3 cột trên màn hình lớn */
+    gap: 25px; 
+    margin-top: 30px;
+    padding: 20px; 
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Định dạng cho từng thẻ quốc gia */
+.country-card {
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden; /* Đảm bảo nội dung không tràn ra ngoài bo góc */
+}
+
+.country-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.country-card img {
+    max-width: 100%;
+    height: auto;
+    max-height: 150px; /* Giới hạn chiều cao cờ */
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.country-card h2 {
+    font-size: 1.8rem;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+}
+
+.country-card p {
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+    text-align: left; 
+}
+
+.country-card p strong {
+    color: var(--primary-color);
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    #country-list-container {
+        grid-template-columns: 1fr; /* Một cột trên màn hình nhỏ */
+        gap: 20px;
+        padding: 15px;
+    }
+
+    .country-card h2 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 10px 15px;
+    }
+
+    .navbar .logo {
+        height: 40px;
+        width: 40px;
+    }
+
+    .navbar a h2 {
+        font-size: 1.4rem;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .navbar ul li {
+        width: 100%;
+    }
+
+    .navbar ul li a {
+        padding: 6px 8px;
+        font-size: 0.9rem;
+    }
+
+    .container {
+        padding: 20px;
+        margin: 20px auto;
+    }
+
+    #result {
+        grid-template-columns: 1fr; /* Một cột duy nhất trên màn hình rất nhỏ */
+        gap: 20px;
+    }
+
+    .country-card {
+        padding: 20px;
+    }
+
+    .country-card h2 {
+        font-size: 1.3rem;
+    }
+
+    .country-card p {
+        font-size: 0.9rem;
+    }
+}

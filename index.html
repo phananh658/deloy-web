@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Font Awesome 7 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Google Font giống trong ảnh -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <title>Trò Chơi Đoán Tên Quốc Gia</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html">
+      <img src="https://play-lh.googleusercontent.com/Rc5qhViRSKEbun4rTp0XCCr9OGLCouQnIPA_is2V2yBzKGKk06sa7ySdlRrg2IMiCg" alt="Logo" class="logo">
+    </a>
+    <a href="index.html"><h2>Trò Chơi Đoán Quốc Gia</h2></a>
+    <ul>  
+      <li><a href="index.html">Trang Chủ</a></li>  
+      <li><a href="countries.html">Thông tin</a></li>  
+      <li><a href="about.html">Giới Thiệu</a></li>  
+      <li><a href="contact.html">Liên Hệ</a></li> 
+      <!-- ✅ Thay nút đăng nhập + logout bằng 1 thẻ có id="auth-link" -->
+   <li id="auth-link">
+  <a id="loginLink" href="login.html">
+    <span id="usernameDisplay">Đăng nhập</span>
+  </a>
+  <!-- Nút đăng xuất sẽ hiển thị ở đây -->
+  <div id="logoutContainer" style="display:none; margin-top: 8px;">
+    <button id="logoutBtn">Đăng xuất</button>
+  </div>
+</li>
+    </ul> 
+  </nav>
+
+  <div class="container">
+    <h1>🎮 Đoán Tên Quốc Gia</h1>
+
+    <div class="game-info">
+      <p>🎯 Điểm: <span id="score">0</span></p>
+      <p>🧠 Lượt còn lại: <span id="attempts">3</span></p>
+    </div>
+
+    <div class="flag-container">
+      <img id="flag" src="" alt="Quốc kỳ" class="flag-image">
+    </div>
+
+    <div class="input-container">
+      <label for="countryName">🌍 Nhập tên quốc gia:</label>
+      <input type="text" id="countryName" placeholder="Ví dụ: Vietnam">
+      <button onclick="checkGuess()">Đoán</button>
+    </div>
+
+    <p id="hint">Gợi ý: Thủ đô của nước này là <span id="capitalHint"></span>.</p>
+    <p id="message"></p>
+    <button id="retryButton" style="display: none;" onclick="retryGame()">Thử lại</button>
+
+  </div>
+
+  <h2>Bảng Xếp Hạng</h2>
+  <table id="leaderboard">
+    <thead>
+      <tr>
+        <th>STT</th>
+        <th>Tên</th>
+        <th>Điểm</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <!-- ✅ script.js sẽ chứa cả code game + code hiển thị tên user Firebase -->
+  <script type="module" src="script.js"></script>
+    <script type="module" src="auth.js"></script>
+
+  <footer class="footer">
+    <p>&copy; 2025 Trò Chơi Đoán Quốc Gia. Tất cả các quyền được bảo lưu.</p>
+  </footer>
+</body>
+</html>

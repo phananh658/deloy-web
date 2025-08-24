@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="countries.css">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>Thông Tin Quốc Gia</title>
+</head>
+<body>
+    
+    <nav class="navbar">  
+        <a href="index.html"><img src="https://play-lh.googleusercontent.com/Rc5qhViRSKEbun4rTp0XCCr9OGLCouQnIPA_is2V2yBzKGKk06sa7ySdlRrg2IMiCg" alt="Logo" class="logo"></a>  
+        <a href="index.html"><h2>Trò Chơi Đoán Quốc Gia</h2></a>  
+        <ul>  
+            <li><a href="index.html">Trang Chủ</a></li>  
+            <li><a href="countries.html">Thông tin</a></li>  
+            <li><a href="about.html">Giới Thiệu</a></li>  
+            <li><a href="contact.html">Liên Hệ</a></li> 
+            <li><a href="login.html">Đăng nhập</a></li>   
+            <li id="logoutItem" style="display: none;"><a href="#" id="logout">Đăng Xuất</a></li>  
+        </ul>  
+    </nav> 
+
+    <div class="container">
+        <div class="search-wrapper">
+            <input
+                type="text"
+                id="country-inp"  placeholder="Enter a country name here..."
+            />
+            <button id="search-btn">Search</button>
+        </div>
+        <div id="result-message"></div> 
+        <div id="country-list-container"></div> 
+    </div>
+    
+    <script>
+        let allCountriesData = [];
+        const countryInput = document.getElementById('country-inp');
+        const searchBtn = document.getElementById('search-btn');
+        const countryListContainer = document.getElementById('country-list-container'); // ID mới
+        const resultMessage = document.getElementById('result-message'); // ID mới
+
+        const fetchCountries = async () => {
+            try {
+                const response = await fetch('https://restcountries.com/v3.1/all?fields=name,flags,population,area,cca2,languages,currencies,timezones,latlng,capital');
+                if (!response.ok) {
+                    throw new Error(`Không thể lấy dữ liệu quốc gia: ${response.status}`);
+                }
+                allCountriesData = await response.json(); 
+                allCountriesData = allCountriesData.filter(country => 
+                    country.name && country.name.common && country.flags && country.flags.png && country.capital
+                );
+                return allCountriesData;
+            } catch (error) {
+                console.error('Lỗi tải dữ liệu:', error);
+                resultMessage.innerHTML = `<p class="error-message">Lỗi: ${error.message}. Vui lòng thử lại sau.</p>`;
+                return []; // Trả về mảng rỗng nếu có lỗi
+            }
+        };
+
+        // 2. Hiển thị danh sách các quốc gia
+        const displayCountries = (countriesToDisplay) => {
+            countryListContainer.innerHTML = ''; // Xóa nội dung cũ
+            resultMessage.innerHTML = ''; // Xóa thông báo lỗi/trạng thái
+
+            if (countriesToDisplay.length === 0) {
+                resultMessage.innerHTML = `<p class="info-message">Không tìm thấy quốc gia nào phù hợp.</p>`;
+                return;
+            }
+
+            countriesToDisplay.forEach(country => {
+                const countryCard = document.createElement('div');
+                countryCard.classList.add('country-card'); // Thêm class cho thẻ quốc gia
+                countryCard.innerHTML = `
+                    <img src="${country.flags.png}" alt="Cờ của ${country.name.common}">
+                    <h2>${country.name.common}</h2>
+                    <p><strong>Tên chính thức:</strong> ${country.name.official || 'N/A'}</p>
+                    <p><strong>Thủ đô:</strong> ${country.capital ? country.capital[0] : 'N/A'}</p>
+                    <p><strong>Dân số:</strong> ${country.population ? country.population.toLocaleString() : 'N/A'}</p>
+                    <p><strong>Diện tích:</strong> ${country.area ? country.area.toLocaleString() + ' km²' : 'N/A'}</p>
+                    <p><strong>Mã vùng (Alpha-2):</strong> ${country.cca2 || 'N/A'}</p>
+                    <p><strong>Ngôn ngữ:</strong> ${Object.values(country.languages || {}).join(', ') || 'N/A'}</p>
+                    <p><strong>Tiền tệ:</strong> ${Object.values(country.currencies || {}).map(currency => currency.name).join(', ') || 'N/A'}</p>
+                    <p><strong>Múi giờ:</strong> ${country.timezones ? country.timezones.join(', ') : 'N/A'}</p>
+                    <p><strong>Tọa độ địa lý:</strong> ${country.latlng ? country.latlng.join(', ') : 'N/A'}</p>
+                    <p><strong>Biên giới:</strong> ${country.borders ? country.borders.join(', ') : 'Không có'}</p>
+                `;
+                countryListContainer.appendChild(countryCard);
+            });
+        };
+
+        // 3. Hàm lọc quốc gia dựa trên input tìm kiếm
+        const searchCountry = () => {
+            const searchTerm = countryInput.value.trim().toLowerCase();
+            
+            if (searchTerm === '') {
+                displayCountries(allCountriesData); // Nếu trống, hiển thị tất cả
+                return;
+            }
+
+            const filteredCountries = allCountriesData.filter(country => {
+                // Tìm kiếm theo tên chung, tên chính thức, hoặc thủ đô
+                const commonName = country.name.common.toLowerCase();
+                const officialName = country.name.official ? country.name.official.toLowerCase() : '';
+                const capitalName = country.capital && country.capital.length > 0 ? country.capital[0].toLowerCase() : '';
+
+                return commonName.includes(searchTerm) ||
+                    officialName.includes(searchTerm) ||
+                    capitalName.includes(searchTerm);
+            });
+
+            displayCountries(filteredCountries);
+        };
+
+        // 4. Khởi tạo trang khi DOM đã tải hoàn chỉnh
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Tải dữ liệu ban đầu và hiển thị tất cả
+            const initialCountries = await fetchCountries();
+            displayCountries(initialCountries);
+
+            // Gắn sự kiện cho nút tìm kiếm
+            searchBtn.addEventListener('click', searchCountry);
+
+            // Gắn sự kiện cho input để tìm kiếm khi nhấn Enter
+            countryInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    searchCountry();
+                }
+            });
+
+            // --- Logic đăng nhập/đăng xuất ---
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutItem'); // Sử dụng ID của li cho logoutBtn
+
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+            if (loginBtn) { // Kiểm tra để đảm bảo phần tử tồn tại trên trang này
+                if (isLoggedIn) {
+                    loginBtn.style.display = 'none';
+                    if (logoutBtn) logoutBtn.style.display = 'block'; // Hiển thị nút đăng xuất
+                } else {
+                    loginBtn.style.display = 'block';
+                    if (logoutBtn) logoutBtn.style.display = 'none'; // Ẩn nút đăng xuất
+                }
+            }
+
+            if (logoutBtn) {
+                logoutBtn.querySelector('a').addEventListener('click', (event) => { // Lắng nghe sự kiện click của thẻ <a> bên trong <li>
+                    event.preventDefault();
+                    localStorage.removeItem('isLoggedIn');
+                    localStorage.removeItem('username'); // Xóa tên người dùng khi đăng xuất
+                    alert('Bạn đã đăng xuất thành công!');
+                    window.location.href = 'index.html'; // Chuyển hướng về trang chủ hoặc trang đăng nhập
+                });
+            }
+        });
+    </script>
+</body>
+</html>

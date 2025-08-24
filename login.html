@@ -1,0 +1,38 @@
+  <!DOCTYPE html>
+  <html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <title>Đăng Nhập</title>
+    <link rel="stylesheet" href="login.css" />
+  </head>
+  <body>
+    <div class="site-branding">
+      <h2>Trò Chơi <br />Đoán Quốc Gia</h2>
+    </div>
+
+    <div class="wrapper">
+      <h1>Đăng Nhập</h1>
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="username"><i class="fas fa-user"></i>Email:</label>
+          <input type="text" id="username" placeholder="Nhập email" required />
+        </div>
+        <div class="input-group">
+          <label for="password"><i class="fas fa-lock"></i> Mật khẩu:</label>
+          <input type="password" id="password" placeholder="Nhập mật khẩu" required />
+        </div>
+        <button type="submit" class="btn primary-btn">Đăng Nhập</button>
+        <button type="button" id="googleSignInButton" class="btn google-btn">
+          <i class="fab fa-google"></i> Đăng nhập bằng Google
+        </button>
+      </form>
+      <p id="error-message" class="error-message"></p>
+      <p class="login-link">Chưa có tài khoản? <a href="register.html">Đăng ký</a></p>
+    </div>
+
+    <script type="module" src="login.js"></script>
+  </body>
+  </html>

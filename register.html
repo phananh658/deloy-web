@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>Đăng Ký</title>
+  <link rel="stylesheet" href="register.css">
+</head>
+<body>
+
+  <div class="site-branding">
+    <h2>Trò Chơi <br>Đoán Quốc Gia</h2>
+  </div>
+
+  <div class="wrapper">
+    <h1>Đăng Ký</h1>
+    <form id="registerForm">
+      <div class="input-group">
+        <label for="username"><i class="fas fa-user"></i> Tên đăng ký:</label>
+        <input type="text" id="username" required>
+      </div>
+      <div class="input-group">
+        <label for="email"><i class="fas fa-envelope"></i> Địa chỉ Gmail:</label>
+        <input type="email" id="email" required>
+      </div>
+      <div class="input-group">
+        <label for="password"><i class="fas fa-lock"></i> Mật khẩu:</label>
+        <input type="password" id="password" required>
+      </div>
+      <div class="input-group">
+        <label for="confirmPassword"><i class="fas fa-lock"></i> Nhập lại mật khẩu:</label>
+        <input type="password" id="confirmPassword" required>
+        <p id="password-mismatch" class="error-message"></p> <!-- ✅ Dòng lỗi mật khẩu không khớp -->
+      </div>
+      <button type="submit" class="btn primary-btn">Đăng Ký</button>
+      <button type="button" id="googleSignInButton" class="btn google-btn"><i class="fab fa-google"></i> Đăng nhập bằng Google</button>
+    </form>
+    <p id="email-message" class="error-message"></p>
+    <p class="login-link">Đã có tài khoản? <a href="login.html">Đăng Nhập</a></p>
+  </div>
+
+  <script type="module" src="register.js"></script>
+</body>
+</html>
